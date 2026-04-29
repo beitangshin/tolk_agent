@@ -1,0 +1,63 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+
+# Packaging/build output
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+wheelhouse/
+MANIFEST
+*.spec
+
+# Test and coverage output
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local configuration, secrets, and logs
+.env
+.env.*
+!.env.example
+*.local
+logs/
+*.log
+
+# Local input/output data and generated OCR artifacts
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+.paddlex/
+paddleocr.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
