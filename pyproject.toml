@@ -8,11 +8,22 @@ version = "0.1.0"
 description = "Local-first image translation agent with OCR and DeepSeek translation."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+  "Pillow>=10.0",
+]
+
+[project.scripts]
+tolk-agent = "tolk_agent.main:main"
+tolk-agent-ui = "tolk_agent.ui:main"
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.2,<9",
+  "pyinstaller>=6.0,<7",
+]
+paddle = [
+  "paddlepaddle==3.2.2; python_version >= '3.11' and python_version < '3.13'",
+  "paddleocr>=3.5,<3.6; python_version >= '3.11' and python_version < '3.13'",
 ]
 
 [tool.setuptools]
