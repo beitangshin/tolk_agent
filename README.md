@@ -1,8 +1,8 @@
 # Tolk Agent
 
-`tolk_agent` is a local-first image translation agent.
+A local-first image translation application for document photos. It extracts text with OCR, translates it into Simplified Chinese and English through DeepSeek, and writes structured Markdown, JSON, and reader-friendly PDFs to disk.
 
-It accepts one or more local image files, extracts text with OCR, translates the content into Simplified Chinese and English through DeepSeek, and saves structured Markdown, JSON, and clean reader PDF output to disk.
+The project is designed for iterative batches: it can preserve page order, continue a named bundle, skip pages it has already processed, and recover from per-file OCR failures without losing the rest of the batch.
 
 ## Features
 
@@ -20,6 +20,18 @@ It accepts one or more local image files, extracts text with OCR, translates the
 - optional PaddleOCR backend with photographed-page crop and document unwarping
 - optional vision-model OCR for difficult photographed pages
 - Windows-friendly UTF-8 output files
+
+## Processing pipeline
+
+```text
+local image(s)
+   -> OCR backend (PaddleOCR, Tesseract, or optional vision OCR)
+   -> page ordering and duplicate protection
+   -> DeepSeek translation
+   -> Markdown, JSON, Chinese PDF, and English PDF
+```
+
+PaddleOCR and Tesseract run locally. The optional vision backend sends the selected image to a user-configured OpenAI-compatible provider; DeepSeek is used for translation. Choose the backend according to the privacy requirements of the document.
 
 ## Quick Start
 
@@ -43,6 +55,8 @@ Set environment variables:
 export TOLK_AGENT_DEEPSEEK_API_KEY=your_key
 export TOLK_AGENT_OUTPUT_DIR=/home/hil/tolk_agent/output
 ```
+
+Keep API keys in your shell, OS credential store, or a local ignored configuration file. Do not commit keys or source documents.
 
 Run:
 
@@ -164,3 +178,11 @@ The CLI prints a JSON summary including:
 - failed file count
 - exported output paths
 - per-file errors for skipped or failed images
+
+## Test
+
+```bash
+pytest
+```
+
+The test suite covers the core OCR/translation/export pipeline and page-ordering behavior. Input images and generated outputs are local working data and should remain outside commits unless they are intentionally sanitized fixtures.
